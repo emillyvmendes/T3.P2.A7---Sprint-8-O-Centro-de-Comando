@@ -1,4 +1,6 @@
+
 {
+    "framework": "express",
     "functions": {
         "server.js": {
             "includeFiles": "node_modules/{pdf-parse,pdfjs-dist,@napi-rs/canvas*}/**"
