@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini AI Game & Chat - Seguro</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #121214; color: #e1e1e6; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    
+    /* Tela de Autenticação */
+    .auth-card { width: 100%; max-width: 400px; background-color: #202024; border: 1px solid #323238; border-radius: 12px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 16px; }
+    .auth-card h2 { color: #04d361; text-align: center; }
+    .auth-card input { background-color: #121214; border: 1px solid #323238; border-radius: 6px; padding: 12px; color: #fff; font-size: 0.95rem; outline: none; }
+    .auth-card input:focus { border-color: #04d361; }
+    .auth-card button { background-color: #04d361; color: #000; padding: 12px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; }
+    .auth-card p { text-align: center; font-size: 0.85rem; color: #a8a8b3; cursor: pointer; }
+    .auth-card p span { color: #04d361; font-weight: 600; }
+
+    /* Tela do Chat */
+    .chat-card { width: 100%; max-width: 720px; height: 92vh; background-color: #202024; border: 1px solid #323238; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; }
+    .chat-header { padding: 14px 20px; background-color: #18181b; border-bottom: 1px solid #323238; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .chat-header h1 { font-size: 1.1rem; color: #04d361; }
+    
+    /* Indicador de Status (Health Check) */
+    .status-indicator { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; background: #121214; padding: 4px 8px; border-radius: 12px; border: 1px solid #323238; color: #a8a8b3; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #e53e3e; display: inline-block; }
+    .status-dot.online { background-color: #04d361; box-shadow: 0 0 6px #04d361; }
+
+    .header-controls { display: flex; gap: 8px; align-items: center; }
+    .btn { border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .btn-reset { background-color: #e53e3e; color: #fff; }
+    .btn-ranking { background-color: #8257e5; color: #fff; }
+    .btn-logout { background-color: #c53030; color: #fff; }
+    #historico, #historicoDocumento { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .mensagem { max-width: 82%; padding: 12px 16px; border-radius: 8px; line-height: 1.5; font-size: 0.95rem; word-wrap: break-word; }
+    .usuario { background-color: #00875f; color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .bot { background-color: #29292e; color: #e1e1e6; align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid #323238; }
+    .chat-footer { padding: 16px; background-color: #18181b; border-top: 1px solid #323238; display: flex; gap: 10px; }
+    .chat-footer input { flex: 1; background-color: #121214; border: 1px solid #323238; border-radius: 6px; padding: 12px; color: #fff; outline: none; }
+    .chat-footer button { background-color: #04d361; color: #000; padding: 0 20px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; }
+    
+    /* Modal Ranking */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+    .modal-content { background: #202024; padding: 24px; border-radius: 12px; width: 90%; max-width: 400px; border: 1px solid #323238; }
+    .modal-content h2 { color: #04d361; margin-bottom: 16px; font-size: 1.2rem; }
+    .ranking-list { list-style: none; margin-bottom: 16px; max-height: 250px; overflow-y: auto; }
+    .ranking-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #323238; font-size: 0.95rem; }
+    .chat-footer {flex-wrap:wrap;}
+    .chat-footer input[type=text] {min-width:130px;}
+    .anexo {padding:8px 16px;color:#a8a8b3;font-size:.8rem;overflow-wrap:anywhere;}
+    .mensagem img {display:block;max-width:100%;max-height:260px;border-radius:8px;margin:8px 0;}
+    .mensagem ul,.mensagem ol {padding-left:22px;}
+    .mensagem pre {white-space:pre-wrap;}
+    .chat-footer .arquivo {background:#29292e;color:#e1e1e6;padding:10px;}
+    .sala-link {text-decoration:none; color:#b9e6d0; background:#193b31; border:1px solid #287457; display:inline-flex; align-items:center;}
+    .sala-link:hover {background:#245444;}
+    [hidden] { display:none !important; }
+    .modo-bar {display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid #323238;flex-wrap:wrap;}
+    .modo-bar button {background:#29292e;color:#e1e1e6;border:1px solid #414149;}
+    .modo-bar button[aria-pressed=true] {background:#04d361;color:#121214;border-color:#04d361;}
+    .documento-painel {padding:12px 16px;background:#18181b;border-top:1px solid #323238;font-size:.85rem;display:grid;gap:10px;}
+    .documento-painel label {display:flex;gap:8px;align-items:center;}
+    .documento-painel input[type=file] {max-width:100%;color:#e1e1e6;}
+    .documento-painel .doc-acoes {display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+    .documento-painel small {color:#a8a8b3;line-height:1.4;}
+    .evidencias {border-top:1px solid #414149;margin-top:10px;padding-top:8px;font-size:.82rem;color:#b9e6d0;}
+    .evidencias blockquote {margin:6px 0;padding-left:10px;border-left:2px solid #04d361;white-space:pre-wrap;}
+    button:disabled {opacity:.55;cursor:not-allowed;}
+    @media(max-width:480px){.chat-header{padding:10px}.header-controls{flex-wrap:wrap}.chat-card{height:94dvh}.chat-footer{padding:10px}.mensagem{max-width:95%}}
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <div class="auth-card" id="authContainer">
+    <h2 id="authTitle">🔑 Entrar no Guardião Tech</h2>
+    <input type="text" id="authNome" placeholder="Seu Nome (Apenas para cadastro)" style="display: none;" />
+    <input type="email" id="authEmail" placeholder="Seu e-mail..." required />
+    <input type="password" id="authSenha" placeholder="Sua senha..." required />
+    <button id="authBtnSubmit">Entrar</button>
+    <p id="authToggleText">Não tem uma conta? <span id="authToggleLink" style="color: #04d361; cursor: pointer;">Cadastre-se</span></p>
+  </div>
+
+  <!-- TELA DO CHAT -->
+  <div class="chat-card" id="chatContainer">
+    <div class="chat-header">
+      <div class="header-left">
+        <h1 id="userWelcome">🎮 Guardião Tech</h1>
+        <div class="status-indicator" id="statusIndicator" title="Verificando API...">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Checando...</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="btn btn-ranking" id="btnRanking">🏆 Ranking</button>
+        <button class="btn btn-reset" id="btnLimpar">🗑️ Limpar</button>
+        <button class="btn btn-logout" id="btnLogout">Sair</button>
+      </div>
+    </div>
+
+    <nav class="modo-bar" aria-label="Modo de conversa">
+      <button type="button" class="btn" id="modoChat" aria-pressed="true">Chat normal</button>
+      <button type="button" class="btn" id="modoDocumento" aria-pressed="false">Conversar com Documento</button>
+      <a id="btnDashboard" href="/dashboard.html" hidden style="color:#04d361;font-weight:700;text-decoration:none;padding:8px">Dashboard</a>
+      <a class="btn sala-link" href="/sala.html">💬 Sala Pública · Tempo Real</a>
+    </nav>
+    <div id="historico"></div>
+    <div id="historicoDocumento" hidden aria-live="polite"></div>
+    <section id="painelDocumento" class="documento-painel" hidden>
+      <strong id="docStatus" aria-live="polite">Nenhum documento ativo</strong>
+      <input type="file" id="docUpload" accept=".pdf,.txt" aria-label="Selecionar documento PDF ou TXT" />
+      <label><input type="checkbox" id="docManter" /> Manter texto no MongoDB nesta sessão</label>
+      <div class="doc-acoes"><button class="btn btn-reset" type="button" id="docRemover">Remover documento</button></div>
+      <small>Até 4 MiB, PDF com texto selecionável ou TXT UTF-8. O texto será enviado ao Gemini. Use documentos de teste sem informações privadas. Se optar por manter, o texto fica vinculado ao login e expira com a sessão.</small>
+    </section>
+
+    <div id="anexoNome" class="anexo" aria-live="polite">Nenhuma imagem selecionada</div>
+    <form class="chat-footer" id="formChat">
+      <input type="file" id="imagem" accept="image/png,image/jpeg,image/webp" hidden />
+      <button type="button" class="arquivo" id="btnImagem">📎 Imagem</button>
+      <input type="text" id="campoTexto" maxlength="4000" placeholder="Digite sua resposta..." autocomplete="off" required />
+      <button type="submit" id="btnEnviar">Enviar</button>
+    </form>
+  </div>
+
+  <!-- MODAL RANKING -->
+  <div class="modal" id="modalRanking">
+    <div class="modal-content">
+      <h2>🏆 Hall da Fama (Top 10)</h2>
+      <ul class="ranking-list" id="listaRanking"></ul>
+      <button class="btn btn-reset" id="fecharModal" style="width: 100%;">Fechar</button>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

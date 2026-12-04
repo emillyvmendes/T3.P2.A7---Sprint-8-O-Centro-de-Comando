@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardião Tech — Sala Pública</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#121214;font-family:'Segoe UI',Arial,sans-serif;color:#e1e1e6;padding:16px}.sala{background:#202024;border:1px solid #323238;width:min(100%,570px);border-radius:14px;padding:22px;box-shadow:0 8px 30px #0006}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.voltar{color:#b9e6d0;font-size:14px;text-decoration:none;font-weight:600}.status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}.dot{width:9px;height:9px;border-radius:50%;background:#dc2626}.status.on .dot{background:#04d361}.status.on{color:#04d361}h1{font-size:23px;margin:20px 0 5px}p{margin:6px 0 12px;font-size:13px;line-height:1.5;color:#a8a8b3}.usuario{font-size:13px;background:#18181b;border-radius:8px;padding:10px;margin-bottom:12px}.historico{height:clamp(220px,48dvh,440px);overflow:auto;background:#121214;border:1px solid #323238;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:10px}.msg{border-radius:8px;padding:9px 12px;background:#29292e;align-self:flex-start;max-width:90%;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}.msg.bot{background:#193b31;border-left:3px solid #04d361}.meta{display:flex;gap:10px;align-items:center;margin-bottom:5px;white-space:normal;flex-wrap:wrap}.meta strong{font-size:12px;color:#04d361}.meta time{font-size:10px;color:#a8a8b3}.typing{height:28px;font-size:12px;font-style:italic;color:#a8a8b3;display:flex;align-items:center}.input{display:flex;gap:8px}input{min-width:0;flex:1;background:#121214;color:#e1e1e6;border:1px solid #323238;border-radius:8px;padding:12px;font:inherit}button{background:#04d361;color:#121214;font-weight:600;border:0;border-radius:8px;padding:12px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.aviso{color:#fca5a5;font-size:12px;min-height:16px;margin:8px 0 0}.hint{font-size:12px;margin-bottom:0}.vazio{font-size:13px;color:#a8a8b3;text-align:center;padding:12px}
+</style>
+</head>
+<body>
+<main class="sala">
+<div class="top"><a class="voltar" href="/">← Voltar ao Guardião</a><div class="status" id="status" role="status"><span class="dot"></span><span id="statusTexto">Conectando...</span></div></div>
+<h1>💬 Sala Pública</h1><p>Converse em tempo real com os usuários conectados. Use <strong>@gemini</strong> para chamar o moderador.</p>
+<div class="usuario" id="usuario">Validando sessão...</div>
+<p>As mensagens são visíveis aos participantes da sala. Não compartilhe senhas, informações pessoais ou documentos privados.</p>
+<div class="historico" id="mensagens" role="log" aria-live="polite"><div class="vazio" id="vazio">Nenhuma mensagem recebida nesta conexão.</div></div>
+<div class="typing" id="digitacao" aria-live="polite"></div>
+<form class="input" id="formSala"><input id="texto" maxlength="1000" autocomplete="off" placeholder="Digite uma mensagem..." aria-label="Mensagem" required disabled><button id="enviar" disabled>Enviar</button></form>
+<div id="aviso" class="aviso" role="status"></div><p class="hint">Chat público separado do chat privado e do modo documento. O histórico visível não é recuperado ao recarregar. Na nuvem, eventos técnicos são armazenados temporariamente para distribuição.</p>
+</main>
+<script src="/vendor/socket.io.min.js"></script><script src="/sala.js"></script>
+</body></html>

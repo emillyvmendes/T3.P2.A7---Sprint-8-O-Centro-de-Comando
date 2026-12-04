@@ -1,0 +1,6 @@
+MANUAL FICTÍCIO DE TESTE — SPRINT 6
+Documento inventado para testes, sem vínculo oficial com o IFPR.
+O código do projeto de treinamento é BR-726.
+As reuniões acontecem às 14h30 nas terças-feiras.
+O limite de empréstimo é de 3 livros por estudante.
+O prazo de devolução é de 7 dias corridos.

@@ -1,0 +1,92 @@
+
+> chat-gemini@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: health conectado executa ping e retorna 200
+ok 1 - health conectado executa ping e retorna 200
+  ---
+  duration_ms: 1.820716
+  type: 'test'
+  ...
+# Subtest: health desconectado retorna 503
+ok 2 - health desconectado retorna 503
+  ---
+  duration_ms: 0.321975
+  type: 'test'
+  ...
+# Subtest: health falha no ping retorna 503
+ok 3 - health falha no ping retorna 503
+  ---
+  duration_ms: 0.268345
+  type: 'test'
+  ...
+# Subtest: imagem PNG reconhecida
+ok 4 - imagem PNG reconhecida
+  ---
+  duration_ms: 0.45723
+  type: 'test'
+  ...
+# Subtest: imagem com tipo incompatível é recusada
+ok 5 - imagem com tipo incompatível é recusada
+  ---
+  duration_ms: 0.54354
+  type: 'test'
+  ...
+# Subtest: imagem SVG é recusada
+ok 6 - imagem SVG é recusada
+  ---
+  duration_ms: 0.279652
+  type: 'test'
+  ...
+# Subtest: Cloudinary aceita variáveis individuais
+ok 7 - Cloudinary aceita variáveis individuais
+  ---
+  duration_ms: 1.013578
+  type: 'test'
+  ...
+# Subtest: Cloudinary aceita URL alternativa
+ok 8 - Cloudinary aceita URL alternativa
+  ---
+  duration_ms: 0.286172
+  type: 'test'
+  ...
+# Subtest: clima usa API e unidades métricas (simulado)
+ok 9 - clima usa API e unidades métricas (simulado)
+  ---
+  duration_ms: 1.169333
+  type: 'test'
+  ...
+# Subtest: clima indisponível sem credencial
+ok 10 - clima indisponível sem credencial
+  ---
+  duration_ms: 0.463509
+  type: 'test'
+  ...
+# Subtest: histórico e limpeza restritos ao usuário (inspeção)
+ok 11 - histórico e limpeza restritos ao usuário (inspeção)
+  ---
+  duration_ms: 0.619724
+  type: 'test'
+  ...
+# Subtest: rotas de chat protegidas (inspeção)
+ok 12 - rotas de chat protegidas (inspeção)
+  ---
+  duration_ms: 0.237768
+  type: 'test'
+  ...
+# Subtest: health público e antes da autenticação (inspeção)
+ok 13 - health público e antes da autenticação (inspeção)
+  ---
+  duration_ms: 0.162154
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 97.112031

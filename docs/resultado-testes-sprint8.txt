@@ -1,0 +1,282 @@
+TAP version 13
+# Falha na extração do documento: Error
+# Falha na extração do documento: TypeError
+# Falha na extração do documento: Error
+# Subtest: TXT UTF-8 é extraído diretamente em RAM
+ok 1 - TXT UTF-8 é extraído diretamente em RAM
+  ---
+  duration_ms: 1.225068
+  type: 'test'
+  ...
+# Subtest: PDF usa o buffer original com extrator injetado (simulação)
+ok 2 - PDF usa o buffer original com extrator injetado (simulação)
+  ---
+  duration_ms: 0.321655
+  type: 'test'
+  ...
+# Subtest: Rejeita PDF falso antes de chamar extrator
+ok 3 - Rejeita PDF falso antes de chamar extrator
+  ---
+  duration_ms: 1.449045
+  type: 'test'
+  ...
+# Subtest: Rejeita extensão ou MIME incorretos
+ok 4 - Rejeita extensão ou MIME incorretos
+  ---
+  duration_ms: 1.323876
+  type: 'test'
+  ...
+# Subtest: Rejeita TXT binário, vazio ou UTF-8 inválido
+ok 5 - Rejeita TXT binário, vazio ou UTF-8 inválido
+  ---
+  duration_ms: 0.415416
+  type: 'test'
+  ...
+# Subtest: Rejeita PDF sem texto e falha de extração (simulação)
+ok 6 - Rejeita PDF sem texto e falha de extração (simulação)
+  ---
+  duration_ms: 0.331049
+  type: 'test'
+  ...
+# Subtest: Limites de upload, texto e pergunta
+ok 7 - Limites de upload, texto e pergunta
+  ---
+  duration_ms: 4.223629
+  type: 'test'
+  ...
+# Subtest: Prompt separa dados das instruções e não chama ferramentas
+ok 8 - Prompt separa dados das instruções e não chama ferramentas
+  ---
+  duration_ms: 0.557921
+  type: 'test'
+  ...
+# Subtest: Aceita resposta com evidência literal do documento
+ok 9 - Aceita resposta com evidência literal do documento
+  ---
+  duration_ms: 0.573194
+  type: 'test'
+  ...
+# Subtest: Recusa se o Gemini não retorna evidência ou inventa trecho
+ok 10 - Recusa se o Gemini não retorna evidência ou inventa trecho
+  ---
+  duration_ms: 0.399352
+  type: 'test'
+  ...
+# Subtest: JWT antecede conexão Mongo e upload; usa memoryStorage
+ok 11 - JWT antecede conexão Mongo e upload; usa memoryStorage
+  ---
+  duration_ms: 0.341535
+  type: 'test'
+  ...
+# Subtest: Interface envia FormData com JWT e separa modo documento
+ok 12 - Interface envia FormData com JWT e separa modo documento
+  ---
+  duration_ms: 1.263725
+  type: 'test'
+  ...
+# Gemini indisponível. Tentativa 1/3.
+# Gemini indisponível. Tentativa 2/3.
+# Gemini indisponível. Tentativa 1/3.
+# Gemini indisponível. Tentativa 2/3.
+# Subtest: Gemini recupera após dois 503 com espera progressiva
+ok 13 - Gemini recupera após dois 503 com espera progressiva
+  ---
+  duration_ms: 2.423144
+  type: 'test'
+  ...
+# Subtest: 503 persistente encerra após três chamadas
+ok 14 - 503 persistente encerra após três chamadas
+  ---
+  duration_ms: 0.829971
+  type: 'test'
+  ...
+# Subtest: erro 400 não é repetido
+ok 15 - erro 400 não é repetido
+  ---
+  duration_ms: 0.250628
+  type: 'test'
+  ...
+# Subtest: Mensagem comum não invoca o bot
+ok 16 - Mensagem comum não invoca o bot
+  ---
+  duration_ms: 1.871092
+  type: 'test'
+  ...
+# Subtest: Menções invocam o bot sem distinguir maiúsculas
+ok 17 - Menções invocam o bot sem distinguir maiúsculas
+  ---
+  duration_ms: 0.348856
+  type: 'test'
+  ...
+# Subtest: Não confunde nome de e-mail ou prefixo com menção
+ok 18 - Não confunde nome de e-mail ou prefixo com menção
+  ---
+  duration_ms: 0.156736
+  type: 'test'
+  ...
+# Subtest: Moderação básica detecta insulto
+ok 19 - Moderação básica detecta insulto
+  ---
+  duration_ms: 0.157538
+  type: 'test'
+  ...
+# Subtest: Validação limita tamanho e rejeita tipos incorretos
+ok 20 - Validação limita tamanho e rejeita tipos incorretos
+  ---
+  duration_ms: 0.201925
+  type: 'test'
+  ...
+# Subtest: health conectado executa ping e retorna 200
+ok 21 - health conectado executa ping e retorna 200
+  ---
+  duration_ms: 1.866936
+  type: 'test'
+  ...
+# Subtest: health desconectado retorna 503
+ok 22 - health desconectado retorna 503
+  ---
+  duration_ms: 0.272762
+  type: 'test'
+  ...
+# Subtest: health falha no ping retorna 503
+ok 23 - health falha no ping retorna 503
+  ---
+  duration_ms: 0.303618
+  type: 'test'
+  ...
+# Subtest: imagem PNG reconhecida
+ok 24 - imagem PNG reconhecida
+  ---
+  duration_ms: 0.431901
+  type: 'test'
+  ...
+# Subtest: imagem com tipo incompatível é recusada
+ok 25 - imagem com tipo incompatível é recusada
+  ---
+  duration_ms: 0.533344
+  type: 'test'
+  ...
+# Subtest: imagem SVG é recusada
+ok 26 - imagem SVG é recusada
+  ---
+  duration_ms: 0.161995
+  type: 'test'
+  ...
+# Subtest: Cloudinary aceita variáveis individuais
+ok 27 - Cloudinary aceita variáveis individuais
+  ---
+  duration_ms: 0.959858
+  type: 'test'
+  ...
+# Subtest: Cloudinary aceita URL alternativa
+ok 28 - Cloudinary aceita URL alternativa
+  ---
+  duration_ms: 0.276697
+  type: 'test'
+  ...
+# Subtest: clima usa API e unidades métricas (simulado)
+ok 29 - clima usa API e unidades métricas (simulado)
+  ---
+  duration_ms: 0.973888
+  type: 'test'
+  ...
+# Subtest: clima indisponível sem credencial
+ok 30 - clima indisponível sem credencial
+  ---
+  duration_ms: 0.502258
+  type: 'test'
+  ...
+# Subtest: histórico e limpeza restritos ao usuário (inspeção)
+ok 31 - histórico e limpeza restritos ao usuário (inspeção)
+  ---
+  duration_ms: 0.347374
+  type: 'test'
+  ...
+# Subtest: rotas de chat protegidas (inspeção)
+ok 32 - rotas de chat protegidas (inspeção)
+  ---
+  duration_ms: 0.251399
+  type: 'test'
+  ...
+# Subtest: health público e antes da autenticação (inspeção)
+ok 33 - health público e antes da autenticação (inspeção)
+  ---
+  duration_ms: 0.214534
+  type: 'test'
+  ...
+# Subtest: Vercel preserva dependências auxiliares do PDF
+ok 34 - Vercel preserva dependências auxiliares do PDF
+  ---
+  duration_ms: 1.12024
+  type: 'test'
+  ...
+# Subtest: Sala usa o mesmo token do rec2tri e transporte websocket
+ok 35 - Sala usa o mesmo token do rec2tri e transporte websocket
+  ---
+  duration_ms: 0.637982
+  type: 'test'
+  ...
+# Subtest: Servidor exporta HTTP com Socket.IO e adaptador MongoDB em produção
+ok 36 - Servidor exporta HTTP com Socket.IO e adaptador MongoDB em produção
+  ---
+  duration_ms: 0.290979
+  type: 'test'
+  ...
+# Notificação analytics: Error
+# Subtest: contagem utiliza somente metadados numéricos válidos
+ok 37 - contagem utiliza somente metadados numéricos válidos
+  ---
+  duration_ms: 0.73602
+  type: 'test'
+  ...
+# Subtest: notificador repassa contagem e tolera indisponibilidade
+ok 38 - notificador repassa contagem e tolera indisponibilidade
+  ---
+  duration_ms: 0.762801
+  type: 'test'
+  ...
+# Subtest: RBAC schema, JWT e middleware
+ok 39 - RBAC schema, JWT e middleware
+  ---
+  duration_ms: 0.598653
+  type: 'test'
+  ...
+# Subtest: contagem capturada em todas as modalidades, inclusive Function Calling
+ok 40 - contagem capturada em todas as modalidades, inclusive Function Calling
+  ---
+  duration_ms: 0.57688
+  type: 'test'
+  ...
+# Subtest: analytics protegido e agregado dentro do banco
+ok 41 - analytics protegido e agregado dentro do banco
+  ---
+  duration_ms: 0.298059
+  type: 'test'
+  ...
+# Subtest: dashboard tem Chart.js, canvas obrigatório e JWT
+ok 42 - dashboard tem Chart.js, canvas obrigatório e JWT
+  ---
+  duration_ms: 0.953543
+  type: 'test'
+  ...
+# Subtest: evento de analytics restrito a sala administrativa
+ok 43 - evento de analytics restrito a sala administrativa
+  ---
+  duration_ms: 0.283748
+  type: 'test'
+  ...
+# Subtest: histórico exclui registros de métrica e limpeza remove texto e URL
+ok 44 - histórico exclui registros de métrica e limpeza remove texto e URL
+  ---
+  duration_ms: 0.15209
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142.919372

@@ -1,0 +1,241 @@
+
+> chat-gemini@1.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Falha na extração do documento: Error
+# Falha na extração do documento: TypeError
+# Falha na extração do documento: Error
+# Subtest: TXT UTF-8 é extraído diretamente em RAM
+ok 1 - TXT UTF-8 é extraído diretamente em RAM
+  ---
+  duration_ms: 1.719414
+  type: 'test'
+  ...
+# Subtest: PDF usa o buffer original com extrator injetado (simulação)
+ok 2 - PDF usa o buffer original com extrator injetado (simulação)
+  ---
+  duration_ms: 0.312351
+  type: 'test'
+  ...
+# Subtest: Rejeita PDF falso antes de chamar extrator
+ok 3 - Rejeita PDF falso antes de chamar extrator
+  ---
+  duration_ms: 1.596167
+  type: 'test'
+  ...
+# Subtest: Rejeita extensão ou MIME incorretos
+ok 4 - Rejeita extensão ou MIME incorretos
+  ---
+  duration_ms: 1.271258
+  type: 'test'
+  ...
+# Subtest: Rejeita TXT binário, vazio ou UTF-8 inválido
+ok 5 - Rejeita TXT binário, vazio ou UTF-8 inválido
+  ---
+  duration_ms: 0.59685
+  type: 'test'
+  ...
+# Subtest: Rejeita PDF sem texto e falha de extração (simulação)
+ok 6 - Rejeita PDF sem texto e falha de extração (simulação)
+  ---
+  duration_ms: 0.449949
+  type: 'test'
+  ...
+# Subtest: Limites de upload, texto e pergunta
+ok 7 - Limites de upload, texto e pergunta
+  ---
+  duration_ms: 5.511993
+  type: 'test'
+  ...
+# Subtest: Prompt separa dados das instruções e não chama ferramentas
+ok 8 - Prompt separa dados das instruções e não chama ferramentas
+  ---
+  duration_ms: 0.766887
+  type: 'test'
+  ...
+# Subtest: Aceita resposta com evidência literal do documento
+ok 9 - Aceita resposta com evidência literal do documento
+  ---
+  duration_ms: 0.55047
+  type: 'test'
+  ...
+# Subtest: Recusa se o Gemini não retorna evidência ou inventa trecho
+ok 10 - Recusa se o Gemini não retorna evidência ou inventa trecho
+  ---
+  duration_ms: 0.553524
+  type: 'test'
+  ...
+# Subtest: JWT antecede conexão Mongo e upload; usa memoryStorage
+ok 11 - JWT antecede conexão Mongo e upload; usa memoryStorage
+  ---
+  duration_ms: 0.341886
+  type: 'test'
+  ...
+# Subtest: Interface envia FormData com JWT e separa modo documento
+ok 12 - Interface envia FormData com JWT e separa modo documento
+  ---
+  duration_ms: 1.332049
+  type: 'test'
+  ...
+# Gemini indisponível. Tentativa 1/3.
+# Gemini indisponível. Tentativa 2/3.
+# Gemini indisponível. Tentativa 1/3.
+# Gemini indisponível. Tentativa 2/3.
+# Subtest: Gemini recupera após dois 503 com espera progressiva
+ok 13 - Gemini recupera após dois 503 com espera progressiva
+  ---
+  duration_ms: 2.489054
+  type: 'test'
+  ...
+# Subtest: 503 persistente encerra após três chamadas
+ok 14 - 503 persistente encerra após três chamadas
+  ---
+  duration_ms: 0.852866
+  type: 'test'
+  ...
+# Subtest: erro 400 não é repetido
+ok 15 - erro 400 não é repetido
+  ---
+  duration_ms: 0.258429
+  type: 'test'
+  ...
+# Subtest: Mensagem comum não invoca o bot
+ok 16 - Mensagem comum não invoca o bot
+  ---
+  duration_ms: 1.41276
+  type: 'test'
+  ...
+# Subtest: Menções invocam o bot sem distinguir maiúsculas
+ok 17 - Menções invocam o bot sem distinguir maiúsculas
+  ---
+  duration_ms: 0.244298
+  type: 'test'
+  ...
+# Subtest: Não confunde nome de e-mail ou prefixo com menção
+ok 18 - Não confunde nome de e-mail ou prefixo com menção
+  ---
+  duration_ms: 0.095845
+  type: 'test'
+  ...
+# Subtest: Moderação básica detecta insulto
+ok 19 - Moderação básica detecta insulto
+  ---
+  duration_ms: 0.09299
+  type: 'test'
+  ...
+# Subtest: Validação limita tamanho e rejeita tipos incorretos
+ok 20 - Validação limita tamanho e rejeita tipos incorretos
+  ---
+  duration_ms: 0.132129
+  type: 'test'
+  ...
+# Subtest: health conectado executa ping e retorna 200
+ok 21 - health conectado executa ping e retorna 200
+  ---
+  duration_ms: 1.208463
+  type: 'test'
+  ...
+# Subtest: health desconectado retorna 503
+ok 22 - health desconectado retorna 503
+  ---
+  duration_ms: 0.17905
+  type: 'test'
+  ...
+# Subtest: health falha no ping retorna 503
+ok 23 - health falha no ping retorna 503
+  ---
+  duration_ms: 0.176276
+  type: 'test'
+  ...
+# Subtest: imagem PNG reconhecida
+ok 24 - imagem PNG reconhecida
+  ---
+  duration_ms: 0.2653
+  type: 'test'
+  ...
+# Subtest: imagem com tipo incompatível é recusada
+ok 25 - imagem com tipo incompatível é recusada
+  ---
+  duration_ms: 0.291409
+  type: 'test'
+  ...
+# Subtest: imagem SVG é recusada
+ok 26 - imagem SVG é recusada
+  ---
+  duration_ms: 0.097787
+  type: 'test'
+  ...
+# Subtest: Cloudinary aceita variáveis individuais
+ok 27 - Cloudinary aceita variáveis individuais
+  ---
+  duration_ms: 0.631051
+  type: 'test'
+  ...
+# Subtest: Cloudinary aceita URL alternativa
+ok 28 - Cloudinary aceita URL alternativa
+  ---
+  duration_ms: 0.182435
+  type: 'test'
+  ...
+# Subtest: clima usa API e unidades métricas (simulado)
+ok 29 - clima usa API e unidades métricas (simulado)
+  ---
+  duration_ms: 0.69642
+  type: 'test'
+  ...
+# Subtest: clima indisponível sem credencial
+ok 30 - clima indisponível sem credencial
+  ---
+  duration_ms: 0.296788
+  type: 'test'
+  ...
+# Subtest: histórico e limpeza restritos ao usuário (inspeção)
+ok 31 - histórico e limpeza restritos ao usuário (inspeção)
+  ---
+  duration_ms: 0.360634
+  type: 'test'
+  ...
+# Subtest: rotas de chat protegidas (inspeção)
+ok 32 - rotas de chat protegidas (inspeção)
+  ---
+  duration_ms: 0.158389
+  type: 'test'
+  ...
+# Subtest: health público e antes da autenticação (inspeção)
+ok 33 - health público e antes da autenticação (inspeção)
+  ---
+  duration_ms: 0.104878
+  type: 'test'
+  ...
+# Subtest: Vercel preserva dependências auxiliares do PDF
+ok 34 - Vercel preserva dependências auxiliares do PDF
+  ---
+  duration_ms: 0.820778
+  type: 'test'
+  ...
+# Subtest: Sala usa o mesmo token do rec2tri e transporte websocket
+ok 35 - Sala usa o mesmo token do rec2tri e transporte websocket
+  ---
+  duration_ms: 0.312542
+  type: 'test'
+  ...
+# Subtest: Servidor exporta HTTP com Socket.IO e adaptador MongoDB em produção
+ok 36 - Servidor exporta HTTP com Socket.IO e adaptador MongoDB em produção
+  ---
+  duration_ms: 0.215525
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.667781
+
+Verificação de sintaxe: todos os arquivos JavaScript passaram em node --check.
+Testes de integração e deploy: pendentes; registry npm indisponível neste ambiente.
+Primeira instalação: npm install (atualiza o package-lock.json e prepara o cliente Socket.IO).
